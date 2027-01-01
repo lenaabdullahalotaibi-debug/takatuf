@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 import os
 import streamlit as st
@@ -71,6 +70,7 @@ header, footer, #MainMenu {
     visibility: hidden;
 }
 
+/* رأس المنصة */
 .hero {
     background: linear-gradient(115deg, #0B241B, #174B36);
     color: white;
@@ -107,6 +107,7 @@ header, footer, #MainMenu {
     z-index: 2;
 }
 
+/* العناوين */
 .section-title {
     color: #153B2C;
     font-size: 25px;
@@ -120,6 +121,7 @@ header, footer, #MainMenu {
     margin-bottom: 18px;
 }
 
+/* البطاقات */
 .metric {
     background: white;
     border: 1px solid #E6E8E1;
@@ -185,63 +187,118 @@ header, footer, #MainMenu {
     font-size: 12px;
 }
 
-/* الأزرار */
-.stButton button,
-.stDownloadButton button,
-.stFormSubmitButton button {
-    border-radius: 10px !important;
-    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
-    font-weight: 600 !important;
-    min-height: 42px;
-}
+/* =====================================================
+   التبويبات - إصلاح الألوان والمسافات
+   ===================================================== */
 
-/* التبويبات: لون واضح للخامل والنشط */
 div[data-testid="stTabs"] {
     width: 100%;
+    direction: rtl;
 }
 
+/* شريط التبويبات */
+div[data-testid="stTabs"] [data-baseweb="tab-list"],
 div[data-testid="stTabs"] [role="tablist"] {
-    gap: 7px;
-    border-bottom: 1px solid #D9E1D9;
-    overflow-x: auto;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 25px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    padding: 12px 8px 10px !important;
+    border-bottom: 1px solid #D9E1D9 !important;
     scrollbar-width: thin;
+    scrollbar-color: #AAB8AC transparent;
 }
 
-div[data-testid="stTabs"] button[role="tab"] {
-    color: #244B38 !important;
-    background: #E9EEE8 !important;
-    border-radius: 10px 10px 0 0;
+/* كل تبويب */
+div[data-testid="stTabs"] button[role="tab"],
+div[data-testid="stTabs"] button[data-baseweb="tab"] {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    padding: 12px 18px !important;
+    margin: 0 !important;
+    border-radius: 10px 10px 0 0 !important;
+    background: transparent !important;
+    color: #123B2B !important;
+    opacity: 1 !important;
+    white-space: nowrap !important;
     font-family: 'IBM Plex Sans Arabic', sans-serif !important;
-    font-weight: 600 !important;
-    font-size: 14px !important;
-    white-space: nowrap;
-    padding: 10px 15px;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    transition: color 0.2s ease, background 0.2s ease;
 }
 
-div[data-testid="stTabs"] button[role="tab"] p {
-    color: #244B38 !important;
+/* إجبار جميع العناصر الداخلية على اللون الداكن */
+div[data-testid="stTabs"] button[role="tab"] *,
+div[data-testid="stTabs"] button[data-baseweb="tab"] *,
+div[data-testid="stTabs"] button[role="tab"] p,
+div[data-testid="stTabs"] button[role="tab"] span {
+    color: #123B2B !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
 }
 
-div[data-testid="stTabs"] button[aria-selected="true"] {
-    color: #FFFFFF !important;
-    background: #123B2B !important;
-    border-bottom: 3px solid #C9A96E !important;
+/* عند مرور المؤشر */
+div[data-testid="stTabs"] button[role="tab"]:hover {
+    background: #E9EEE8 !important;
+    color: #123B2B !important;
 }
 
-div[data-testid="stTabs"] button[aria-selected="true"] p {
-    color: #FFFFFF !important;
+/* التبويب النشط */
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"],
+div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] {
+    background: #E9EEE8 !important;
+    color: #B94B4B !important;
+    opacity: 1 !important;
+    border-radius: 10px 10px 0 0 !important;
 }
 
-/* النصوص وعناوين الحقول */
-.stMarkdown, .stText, label,
+/* النص داخل التبويب النشط */
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] *,
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p,
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] span {
+    color: #B94B4B !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+}
+
+/* خط التحديد أسفل التبويب النشط */
+div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    background-color: #B94B4B !important;
+    height: 3px !important;
+}
+
+/* إخفاء أي مؤشر افتراضي قد يسبب تعارضًا */
+div[data-testid="stTabs"] [data-baseweb="tab-border"] {
+    background-color: #D9E1D9 !important;
+}
+
+/* النصوص العامة */
+.stMarkdown,
+.stText,
+label,
 [data-testid="stWidgetLabel"] p {
     color: #183D2E;
 }
 
+/* حقول الإدخال */
 .stTextInput input,
 .stNumberInput input,
 .stDateInput input,
-.stSelectbox div[data-baseweb="select"] {
+.stSelectbox div[data-baseweb="select"],
+.stTextArea textarea {
+    color: #183D2E !important;
+    background-color: #FFFFFF !important;
+}
+
+/* القوائم المنسدلة */
+div[data-baseweb="popover"] *,
+div[data-baseweb="menu"] * {
     color: #183D2E !important;
 }
 
@@ -249,6 +306,7 @@ div[data-testid="stTabs"] button[aria-selected="true"] p {
 div[data-testid="stDataFrame"] {
     direction: rtl;
     width: 100%;
+    max-width: 100%;
 }
 
 div[data-testid="stDataFrame"] * {
@@ -270,6 +328,16 @@ div[data-testid="stAlert"] {
     border-radius: 12px;
 }
 
+/* الأزرار */
+.stButton button,
+.stDownloadButton button,
+.stFormSubmitButton button {
+    border-radius: 10px !important;
+    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+    font-weight: 600 !important;
+    min-height: 42px;
+}
+
 /* شاشات التابلت */
 @media (max-width: 900px) {
     .block-container {
@@ -288,6 +356,11 @@ div[data-testid="stAlert"] {
 
     .section-title {
         font-size: 22px;
+    }
+
+    div[data-testid="stTabs"] [data-baseweb="tab-list"],
+    div[data-testid="stTabs"] [role="tablist"] {
+        gap: 20px !important;
     }
 }
 
@@ -365,9 +438,22 @@ div[data-testid="stAlert"] {
         font-size: 11px;
     }
 
-    div[data-testid="stTabs"] button[role="tab"] {
-        font-size: 12px !important;
-        padding: 8px 11px !important;
+    /* تبويبات الجوال */
+    div[data-testid="stTabs"] [data-baseweb="tab-list"],
+    div[data-testid="stTabs"] [role="tablist"] {
+        justify-content: flex-start !important;
+        gap: 18px !important;
+        padding: 10px 5px !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+    }
+
+    div[data-testid="stTabs"] button[role="tab"],
+    div[data-testid="stTabs"] button[data-baseweb="tab"] {
+        flex: 0 0 auto !important;
+        min-width: max-content !important;
+        padding: 10px 14px !important;
+        font-size: 13px !important;
     }
 
     .stButton button,
@@ -606,7 +692,7 @@ def make_forecast(required_people, event_type, duration):
 def find_arabic_font():
 
     possible_fonts = [
-        r"C:\Windows\Fonts\arial.ttf",
+        r"C:\\Windows\\Fonts\\arial.ttf",
         "/usr/share/fonts/truetype/msttcorefonts/Arial.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
@@ -623,7 +709,7 @@ def find_arabic_font():
 def find_arabic_bold_font():
 
     possible_fonts = [
-        r"C:\Windows\Fonts\arialbd.ttf",
+        r"C:\\Windows\\Fonts\\arialbd.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf",
         "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",

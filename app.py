@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 import os
 import streamlit as st
@@ -23,7 +24,6 @@ from reportlab.platypus import (
 
 # =========================================================
 # TAKATUF | تكاتف
-# منصة مساندة لمنسق التطوع
 # =========================================================
 
 st.set_page_config(
@@ -41,26 +41,35 @@ LIGHT = "#E9EEE8"
 MUTED = "#718078"
 RED = "#B94B4B"
 
-
-# ------------------------- التصميم -------------------------
+# =========================================================
+# التصميم والاستجابة للجوال والآيباد
+# =========================================================
 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap');
 
 html, body, [class*="css"] {
-    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
     direction: rtl;
 }
-.stApp { background: #F7F6F1; }
+
+.stApp {
+    background: #F7F6F1;
+    color: #183D2E;
+}
 
 .block-container {
     max-width: 1450px;
     padding-top: 1.5rem;
     padding-bottom: 3rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
 }
 
-header, footer, #MainMenu {visibility: hidden;}
+header, footer, #MainMenu {
+    visibility: hidden;
+}
 
 .hero {
     background: linear-gradient(115deg, #0B241B, #174B36);
@@ -74,18 +83,22 @@ header, footer, #MainMenu {visibility: hidden;}
     justify-content: space-between;
     position: relative;
     overflow: hidden;
+    gap: 20px;
 }
+
 .brand {
     font-family: 'Amiri', serif;
     font-size: 48px;
     font-weight: 700;
     line-height: 1.2;
 }
+
 .brand-sub {
     color: #D9C69F;
     font-size: 14px;
     margin-top: 7px;
 }
+
 .hero-note {
     text-align: left;
     color: #E5E9E4;
@@ -93,17 +106,20 @@ header, footer, #MainMenu {visibility: hidden;}
     line-height: 2;
     z-index: 2;
 }
+
 .section-title {
     color: #153B2C;
     font-size: 25px;
     font-weight: 700;
     margin: 22px 0 5px;
 }
+
 .section-sub {
-    color: #718078;
+    color: #596B60;
     font-size: 13px;
     margin-bottom: 18px;
 }
+
 .metric {
     background: white;
     border: 1px solid #E6E8E1;
@@ -112,21 +128,26 @@ header, footer, #MainMenu {visibility: hidden;}
     min-height: 125px;
     box-shadow: 0 3px 14px rgba(20,45,30,.035);
 }
+
 .metric-label {
-    color: #718078;
+    color: #53665A;
     font-size: 13px;
     margin-bottom: 12px;
 }
+
 .metric-value {
     color: #123B2B;
     font-size: 31px;
     font-weight: 700;
+    overflow-wrap: anywhere;
 }
+
 .metric-foot {
-    color: #9A9F98;
+    color: #68766D;
     font-size: 11px;
     margin-top: 8px;
 }
+
 .panel {
     background: white;
     border: 1px solid #E7E9E3;
@@ -134,17 +155,20 @@ header, footer, #MainMenu {visibility: hidden;}
     padding: 20px;
     margin-bottom: 18px;
 }
+
 .panel-title {
     color: #183D2E;
     font-size: 17px;
     font-weight: 700;
     margin-bottom: 5px;
 }
+
 .panel-sub {
-    color: #879189;
+    color: #596B60;
     font-size: 12px;
     margin-bottom: 15px;
 }
+
 .tag {
     display: inline-block;
     padding: 5px 11px;
@@ -153,32 +177,220 @@ header, footer, #MainMenu {visibility: hidden;}
     color: #28563E;
     font-size: 11px;
     margin-left: 5px;
+    margin-bottom: 5px;
 }
+
 .small-muted {
-    color: #879189;
+    color: #596B60;
     font-size: 12px;
 }
-.stButton button, .stDownloadButton button {
-    border-radius: 10px;
-    font-family: 'IBM Plex Sans Arabic', sans-serif;
-    font-weight: 600;
+
+/* الأزرار */
+.stButton button,
+.stDownloadButton button,
+.stFormSubmitButton button {
+    border-radius: 10px !important;
+    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+    font-weight: 600 !important;
     min-height: 42px;
 }
-div[data-testid="stTabs"] button {
-    font-family: 'IBM Plex Sans Arabic', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
+
+/* التبويبات: لون واضح للخامل والنشط */
+div[data-testid="stTabs"] {
+    width: 100%;
 }
+
+div[data-testid="stTabs"] [role="tablist"] {
+    gap: 7px;
+    border-bottom: 1px solid #D9E1D9;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+div[data-testid="stTabs"] button[role="tab"] {
+    color: #244B38 !important;
+    background: #E9EEE8 !important;
+    border-radius: 10px 10px 0 0;
+    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    white-space: nowrap;
+    padding: 10px 15px;
+}
+
+div[data-testid="stTabs"] button[role="tab"] p {
+    color: #244B38 !important;
+}
+
 div[data-testid="stTabs"] button[aria-selected="true"] {
-    color: #123B2B;
+    color: #FFFFFF !important;
+    background: #123B2B !important;
+    border-bottom: 3px solid #C9A96E !important;
 }
-div[data-testid="stDataFrame"] { direction: rtl; }
-hr { border-color: #E6E9E2; }
+
+div[data-testid="stTabs"] button[aria-selected="true"] p {
+    color: #FFFFFF !important;
+}
+
+/* النصوص وعناوين الحقول */
+.stMarkdown, .stText, label,
+[data-testid="stWidgetLabel"] p {
+    color: #183D2E;
+}
+
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stSelectbox div[data-baseweb="select"] {
+    color: #183D2E !important;
+}
+
+/* الجداول */
+div[data-testid="stDataFrame"] {
+    direction: rtl;
+    width: 100%;
+}
+
+div[data-testid="stDataFrame"] * {
+    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+}
+
+/* الرسوم البيانية */
+div[data-testid="stPlotlyChart"] {
+    width: 100%;
+    max-width: 100%;
+}
+
+hr {
+    border-color: #DCE3DC;
+}
+
+/* رسائل التنبيه */
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* شاشات التابلت */
+@media (max-width: 900px) {
+    .block-container {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+        padding-top: 1rem;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .brand {
+        font-size: 40px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+}
+
+/* شاشات الجوال */
+@media (max-width: 600px) {
+    .block-container {
+        padding-left: 0.8rem !important;
+        padding-right: 0.8rem !important;
+        padding-top: 0.7rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        min-height: auto;
+        border-radius: 16px;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 39px;
+    }
+
+    .brand-sub {
+        font-size: 12px;
+    }
+
+    .hero-note {
+        text-align: right;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .section-title {
+        font-size: 20px;
+        margin-top: 18px;
+    }
+
+    .section-sub {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .metric {
+        padding: 13px;
+        min-height: 105px;
+        border-radius: 13px;
+    }
+
+    .metric-label {
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+
+    .metric-value {
+        font-size: 23px;
+    }
+
+    .metric-foot {
+        font-size: 10px;
+    }
+
+    .panel {
+        padding: 13px;
+        border-radius: 14px;
+    }
+
+    .panel-title {
+        font-size: 15px;
+    }
+
+    .panel-sub {
+        font-size: 11px;
+    }
+
+    div[data-testid="stTabs"] button[role="tab"] {
+        font-size: 12px !important;
+        padding: 8px 11px !important;
+    }
+
+    .stButton button,
+    .stDownloadButton button {
+        width: 100%;
+        font-size: 13px !important;
+    }
+
+    div[data-testid="stDataFrame"] {
+        overflow-x: auto;
+    }
+
+    div[data-testid="stPlotlyChart"] {
+        overflow-x: auto;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 
 
-# ------------------------- البيانات التجريبية -------------------------
+# =========================================================
+# البيانات التجريبية
+# =========================================================
 
 def create_demo_data():
 
@@ -239,7 +451,9 @@ volunteers = st.session_state.volunteers
 opportunities = st.session_state.opportunities
 
 
-# ------------------------- وظائف مساعدة -------------------------
+# =========================================================
+# الوظائف المساعدة
+# =========================================================
 
 def metric_card(label, value, foot=""):
     st.markdown(f"""
@@ -271,8 +485,6 @@ def panel_title(title, subtitle=""):
 
 
 def has_schedule_conflict(person_name, opportunity):
-    """فحص وجود ترشيح معتمد لنفس المتطوع في نفس التاريخ والفترة."""
-
     assignments = st.session_state.assignments
 
     if assignments.empty:
@@ -292,7 +504,6 @@ def has_schedule_conflict(person_name, opportunity):
 
 
 def match_volunteers(opportunity, volunteer_df):
-    """ترتيب المرشحين بناءً على المهارة والتوفر والموقع والخبرة."""
 
     results = []
 
@@ -304,6 +515,7 @@ def match_volunteers(opportunity, volunteer_df):
         skill_match = person["المهارة"] == opportunity["المهارة المطلوبة"]
         available = person["التوفر"] == "متاح"
         city_match = person["المدينة"] == opportunity["المدينة"]
+
         conflict = has_schedule_conflict(
             person["اسم المتطوع"], opportunity
         )
@@ -362,10 +574,6 @@ def match_volunteers(opportunity, volunteer_df):
 
 
 def make_forecast(required_people, event_type, duration):
-    """
-    تقدير تخطيطي أولي باستخدام معاملات افتراضية.
-    ليس نموذج تعلم آلي مدربًا على بيانات تاريخية.
-    """
 
     type_factor = {
         "فعالية مجتمعية": 1.00,
@@ -391,10 +599,44 @@ def make_forecast(required_people, event_type, duration):
     return estimated, estimated - int(required_people)
 
 
-# ------------------------- إنشاء PDF -------------------------
+# =========================================================
+# PDF: دعم Windows وStreamlit Cloud
+# =========================================================
+
+def find_arabic_font():
+
+    possible_fonts = [
+        r"C:\Windows\Fonts\arial.ttf",
+        "/usr/share/fonts/truetype/msttcorefonts/Arial.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+    ]
+
+    for font in possible_fonts:
+        if os.path.exists(font):
+            return font
+
+    return None
+
+
+def find_arabic_bold_font():
+
+    possible_fonts = [
+        r"C:\Windows\Fonts\arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+    ]
+
+    for font in possible_fonts:
+        if os.path.exists(font):
+            return font
+
+    return None
+
 
 def arabic_text(value):
-    """تهيئة النص العربي للعرض الصحيح داخل PDF."""
 
     if pd.isna(value):
         text_value = ""
@@ -406,14 +648,13 @@ def arabic_text(value):
 
 
 def create_takatuf_pdf(dataframe, report_name):
-    """إنشاء تقرير PDF باللغة العربية."""
 
-    font_path = r"C:\Windows\Fonts\arial.ttf"
-    bold_font_path = r"C:\Windows\Fonts\arialbd.ttf"
+    font_path = find_arabic_font()
+    bold_font_path = find_arabic_bold_font()
 
-    if not os.path.exists(font_path):
+    if not font_path:
         raise FileNotFoundError(
-            "لم يتم العثور على خط Arial في جهازك."
+            "لم يتم العثور على خط يدعم العربية في بيئة التشغيل."
         )
 
     if "TakatufArabic" not in pdfmetrics.getRegisteredFontNames():
@@ -421,7 +662,7 @@ def create_takatuf_pdf(dataframe, report_name):
             TTFont("TakatufArabic", font_path)
         )
 
-    if os.path.exists(bold_font_path):
+    if bold_font_path:
 
         if "TakatufArabic-Bold" not in pdfmetrics.getRegisteredFontNames():
             pdfmetrics.registerFont(
@@ -476,10 +717,7 @@ def create_takatuf_pdf(dataframe, report_name):
     story = []
 
     story.append(
-        Paragraph(
-            arabic_text("تكاتف"),
-            title_style
-        )
+        Paragraph(arabic_text("تكاتف"), title_style)
     )
 
     story.append(
@@ -492,10 +730,7 @@ def create_takatuf_pdf(dataframe, report_name):
     story.append(Spacer(1, 15))
 
     story.append(
-        Paragraph(
-            arabic_text(report_name),
-            report_style
-        )
+        Paragraph(arabic_text(report_name), report_style)
     )
 
     story.append(
@@ -523,9 +758,7 @@ def create_takatuf_pdf(dataframe, report_name):
             if pd.isna(value):
                 formatted_row.append("")
             else:
-                formatted_row.append(
-                    arabic_text(value)
-                )
+                formatted_row.append(arabic_text(value))
 
         table_data.append(formatted_row)
 
@@ -538,88 +771,24 @@ def create_takatuf_pdf(dataframe, report_name):
         )
 
         table.setStyle(TableStyle([
-            (
-                "BACKGROUND",
-                (0, 0),
-                (-1, 0),
-                colors.HexColor("#123B2B")
-            ),
-            (
-                "TEXTCOLOR",
-                (0, 0),
-                (-1, 0),
-                colors.white
-            ),
-            (
-                "FONTNAME",
-                (0, 0),
-                (-1, -1),
-                "TakatufArabic"
-            ),
-            (
-                "FONTNAME",
-                (0, 0),
-                (-1, 0),
-                bold_font
-            ),
-            (
-                "FONTSIZE",
-                (0, 0),
-                (-1, -1),
-                8
-            ),
-            (
-                "ALIGN",
-                (0, 0),
-                (-1, -1),
-                "RIGHT"
-            ),
-            (
-                "VALIGN",
-                (0, 0),
-                (-1, -1),
-                "MIDDLE"
-            ),
-            (
-                "GRID",
-                (0, 0),
-                (-1, -1),
-                0.4,
-                colors.HexColor("#DCE3DC")
-            ),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#123B2B")),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+            ("FONTNAME", (0, 0), (-1, -1), "TakatufArabic"),
+            ("FONTNAME", (0, 0), (-1, 0), bold_font),
+            ("FONTSIZE", (0, 0), (-1, -1), 8),
+            ("ALIGN", (0, 0), (-1, -1), "RIGHT"),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE3DC")),
             (
                 "ROWBACKGROUNDS",
                 (0, 1),
                 (-1, -1),
-                [
-                    colors.white,
-                    colors.HexColor("#F2F5F1")
-                ]
+                [colors.white, colors.HexColor("#F2F5F1")]
             ),
-            (
-                "TOPPADDING",
-                (0, 0),
-                (-1, -1),
-                8
-            ),
-            (
-                "BOTTOMPADDING",
-                (0, 0),
-                (-1, -1),
-                8
-            ),
-            (
-                "LEFTPADDING",
-                (0, 0),
-                (-1, -1),
-                6
-            ),
-            (
-                "RIGHTPADDING",
-                (0, 0),
-                (-1, -1),
-                6
-            )
+            ("TOPPADDING", (0, 0), (-1, -1), 8),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+            ("LEFTPADDING", (0, 0), (-1, -1), 6),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 6)
         ]))
 
         story.append(table)
@@ -636,11 +805,43 @@ def create_takatuf_pdf(dataframe, report_name):
     doc.build(story)
 
     buffer.seek(0)
-
     return buffer
 
 
-# ------------------------- رأس المنصة -------------------------
+# =========================================================
+# إعدادات الرسوم البيانية
+# =========================================================
+
+def style_chart(fig, height=320):
+
+    fig.update_layout(
+        height=height,
+        autosize=True,
+        margin=dict(l=10, r=10, t=25, b=20),
+        font=dict(
+            family="Arial",
+            color="#183D2E",
+            size=12
+        ),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        xaxis=dict(
+            automargin=True,
+            tickfont=dict(color="#183D2E")
+        ),
+        yaxis=dict(
+            automargin=True,
+            tickfont=dict(color="#183D2E"),
+            gridcolor="#E9EEE8"
+        )
+    )
+
+    return fig
+
+
+# =========================================================
+# رأس المنصة
+# =========================================================
 
 st.markdown("""
 <div class="hero">
@@ -658,7 +859,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ------------------------- التنقل -------------------------
+# =========================================================
+# التنقل
+# =========================================================
 
 pages = [
     "الرئيسية",
@@ -686,7 +889,6 @@ with tabs[0]:
     total_volunteers = len(volunteers)
     available = len(volunteers[volunteers["التوفر"] == "متاح"])
     total_opportunities = len(opportunities)
-    needed = int(opportunities["العدد المطلوب"].sum())
     assigned = len(st.session_state.assignments)
 
     c1, c2, c3, c4 = st.columns(4)
@@ -731,17 +933,17 @@ with tabs[0]:
 
         fig.update_traces(
             textposition="inside",
-            textinfo="percent"
+            textinfo="percent",
+            textfont=dict(color="#FFFFFF")
         )
 
-        fig.update_layout(
-            height=320,
-            margin=dict(l=5, r=5, t=5, b=5),
-            font=dict(family="Arial"),
-            paper_bgcolor="rgba(0,0,0,0)"
-        )
+        fig = style_chart(fig, 320)
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(
+            fig,
+            use_container_width=True,
+            config={"responsive": True, "displayModeBar": False}
+        )
 
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -766,19 +968,24 @@ with tabs[0]:
             color_discrete_sequence=["#174B36"]
         )
 
-        fig2.update_traces(textposition="outside")
-
-        fig2.update_layout(
-            height=320,
-            margin=dict(l=10, r=10, t=15, b=10),
-            xaxis_title="",
-            yaxis_title="عدد المتطوعين",
-            showlegend=False,
-            font=dict(family="Arial"),
-            paper_bgcolor="rgba(0,0,0,0)"
+        fig2.update_traces(
+            textposition="outside",
+            textfont=dict(color="#183D2E")
         )
 
-        st.plotly_chart(fig2, use_container_width=True)
+        fig2.update_layout(
+            xaxis_title="",
+            yaxis_title="عدد المتطوعين",
+            showlegend=False
+        )
+
+        fig2 = style_chart(fig2, 320)
+
+        st.plotly_chart(
+            fig2,
+            use_container_width=True,
+            config={"responsive": True, "displayModeBar": False}
+        )
 
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -834,7 +1041,6 @@ with tabs[1]:
     filtered = volunteers.copy()
 
     if search:
-
         filtered = filtered[
             filtered.astype(str).apply(
                 lambda row: row.str.contains(
@@ -845,16 +1051,10 @@ with tabs[1]:
         ]
 
     if filter_city != "جميع المدن":
-
-        filtered = filtered[
-            filtered["المدينة"] == filter_city
-        ]
+        filtered = filtered[filtered["المدينة"] == filter_city]
 
     if filter_status != "الكل":
-
-        filtered = filtered[
-            filtered["التوفر"] == filter_status
-        ]
+        filtered = filtered[filtered["التوفر"] == filter_status]
 
     st.dataframe(
         filtered,
@@ -914,7 +1114,6 @@ with tabs[1]:
         if submitted:
 
             if not new_name.strip():
-
                 st.error("يرجى إدخال اسم المتطوع.")
 
             else:
@@ -967,10 +1166,7 @@ with tabs[1]:
             ]
 
             if missing:
-
-                st.error(
-                    "الأعمدة الناقصة: " + "، ".join(missing)
-                )
+                st.error("الأعمدة الناقصة: " + "، ".join(missing))
 
             else:
 
@@ -982,7 +1178,6 @@ with tabs[1]:
                 st.rerun()
 
         except Exception as e:
-
             st.error(f"تعذر قراءة الملف: {e}")
 
 
@@ -1074,7 +1269,6 @@ with tabs[2]:
         if save_opportunity:
 
             if not opportunity_name.strip():
-
                 st.error("يرجى كتابة اسم الفرصة.")
 
             else:
@@ -1128,10 +1322,7 @@ with tabs[2]:
             ]
 
             if missing:
-
-                st.error(
-                    "الأعمدة الناقصة: " + "، ".join(missing)
-                )
+                st.error("الأعمدة الناقصة: " + "، ".join(missing))
 
             else:
 
@@ -1143,7 +1334,6 @@ with tabs[2]:
                 st.rerun()
 
         except Exception as e:
-
             st.error(f"تعذر قراءة الملف: {e}")
 
 
@@ -1184,32 +1374,16 @@ with tabs[3]:
         a, b, c, d = st.columns(4)
 
         with a:
-
-            metric_card(
-                "المهارة المطلوبة",
-                selected_opp["المهارة المطلوبة"]
-            )
+            metric_card("المهارة المطلوبة", selected_opp["المهارة المطلوبة"])
 
         with b:
-
-            metric_card(
-                "موقع الفرصة",
-                selected_opp["المدينة"]
-            )
+            metric_card("موقع الفرصة", selected_opp["المدينة"])
 
         with c:
-
-            metric_card(
-                "العدد المطلوب",
-                int(selected_opp["العدد المطلوب"])
-            )
+            metric_card("العدد المطلوب", int(selected_opp["العدد المطلوب"]))
 
         with d:
-
-            metric_card(
-                "تاريخ التنفيذ",
-                selected_opp["التاريخ"]
-            )
+            metric_card("تاريخ التنفيذ", selected_opp["التاريخ"])
 
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -1259,7 +1433,6 @@ with tabs[3]:
             )
 
             number_needed = int(selected_opp["العدد المطلوب"])
-
             suggested = eligible.head(number_needed)
 
             section(
@@ -1282,7 +1455,6 @@ with tabs[3]:
             )
 
             if len(suggested) < number_needed:
-
                 st.warning(
                     f"عدد المرشحين المتاحين {len(suggested)} من "
                     f"أصل {number_needed}. يلزم البحث عن متطوعين إضافيين."
@@ -1352,7 +1524,6 @@ with tabs[3]:
                         st.rerun()
 
                     else:
-
                         st.info("المتطوعون المحددون مسجلون مسبقًا.")
 
         with st.expander("عرض المتطوعين غير المرشحين"):
@@ -1375,7 +1546,6 @@ with tabs[3]:
                 )
 
             else:
-
                 st.success("جميع المتطوعين مؤهلون للترشيح.")
 
     st.markdown("---")
@@ -1386,7 +1556,6 @@ with tabs[3]:
     )
 
     if st.session_state.assignments.empty:
-
         st.caption("لا توجد ترشيحات معتمدة حتى الآن.")
 
     else:
@@ -1502,13 +1671,11 @@ with tabs[4]:
         f = st.session_state.last_forecast
 
         st.markdown("---")
-
         section("نتيجة التقدير")
 
         fc1, fc2, fc3 = st.columns(3)
 
         with fc1:
-
             metric_card(
                 "العدد الأساسي",
                 f["العدد الأساسي"],
@@ -1516,7 +1683,6 @@ with tabs[4]:
             )
 
         with fc2:
-
             metric_card(
                 "الاحتياج التقديري",
                 f["التقدير"],
@@ -1524,7 +1690,6 @@ with tabs[4]:
             )
 
         with fc3:
-
             metric_card(
                 "هامش الاحتياط",
                 f["الاحتياط"],
@@ -1538,18 +1703,24 @@ with tabs[4]:
             color_discrete_sequence=["#174B36"]
         )
 
-        fig.update_traces(textposition="outside")
-
-        fig.update_layout(
-            height=320,
-            xaxis_title="",
-            yaxis_title="عدد المتطوعين",
-            showlegend=False,
-            font=dict(family="Arial"),
-            paper_bgcolor="rgba(0,0,0,0)"
+        fig.update_traces(
+            textposition="outside",
+            textfont=dict(color="#183D2E")
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        fig.update_layout(
+            xaxis_title="",
+            yaxis_title="عدد المتطوعين",
+            showlegend=False
+        )
+
+        fig = style_chart(fig, 320)
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True,
+            config={"responsive": True, "displayModeBar": False}
+        )
 
         st.success(
             f"الاحتياج التقديري لفعالية {f['اسم الفعالية']} "
@@ -1600,7 +1771,6 @@ with tabs[4]:
         )
 
     else:
-
         st.info("لا توجد مواقع مدعومة لعرضها على الخريطة.")
 
 
@@ -1626,15 +1796,12 @@ with tabs[5]:
     )
 
     if report_type == "تقرير المتطوعين":
-
         report_df = volunteers.copy()
 
     elif report_type == "تقرير الفرص التطوعية":
-
         report_df = opportunities.copy()
 
     elif report_type == "تقرير الترشيحات":
-
         report_df = st.session_state.assignments.copy()
 
     else:
@@ -1653,8 +1820,6 @@ with tabs[5]:
         use_container_width=True,
         hide_index=True
     )
-
-    # ------------------------- تنزيل PDF و CSV -------------------------
 
     st.markdown("---")
 
@@ -1715,7 +1880,6 @@ with tabs[5]:
     m1, m2, m3 = st.columns(3)
 
     with m1:
-
         metric_card(
             "نسبة التوفر",
             f"{available_pct}%",
@@ -1723,7 +1887,6 @@ with tabs[5]:
         )
 
     with m2:
-
         metric_card(
             "الترشيحات المعتمدة",
             len(st.session_state.assignments),
@@ -1731,7 +1894,6 @@ with tabs[5]:
         )
 
     with m3:
-
         metric_card(
             "الفرص المسجلة",
             len(opportunities),
@@ -1755,12 +1917,14 @@ with tabs[5]:
     """, unsafe_allow_html=True)
 
 
-# ------------------------- التذييل -------------------------
+# =========================================================
+# التذييل
+# =========================================================
 
 st.markdown("---")
 
 st.markdown("""
-<div style="text-align:center;color:#879189;font-size:12px;padding:10px;">
+<div style="text-align:center;color:#596B60;font-size:12px;padding:10px;">
     تكاتف · تنسيق أذكى، لخدمة أعظم
 </div>
 """, unsafe_allow_html=True)
